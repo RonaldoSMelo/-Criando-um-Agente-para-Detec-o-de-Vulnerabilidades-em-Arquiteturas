@@ -1,0 +1,402 @@
+id: "ecommerce-system-v1"
+name: "Sistema E-commerce"
+description: "Arquitetura de um sistema de e-commerce com microserviços"
+version: "1.0.0"
+author: "Equipe de Arquitetura"
+created_at: "2024-01-15T10:00:00Z"
+
+components:
+  - id: "frontend-web"
+    name: "Frontend Web"
+    type: "frontend"
+    technology: "react"
+    version: "18.0.0"
+    language: "javascript"
+    host: "app.exemplo.com"
+    port: 443
+    url: "https://app.exemplo.com"
+    environment: "production"
+    security_level: "public"
+    authentication_required: false
+    encryption_enabled: true
+    ssl_tls_enabled: true
+    description: "Interface web principal do e-commerce"
+    tags: ["frontend", "react", "public"]
+
+  - id: "api-gateway"
+    name: "API Gateway"
+    type: "api_gateway"
+    technology: "nginx"
+    version: "1.24.0"
+    host: "api.exemplo.com"
+    port: 443
+    url: "https://api.exemplo.com"
+    environment: "production"
+    security_level: "public"
+    authentication_required: true
+    encryption_enabled: true
+    ssl_tls_enabled: true
+    description: "Gateway de API com roteamento e autenticação"
+    tags: ["gateway", "nginx", "public"]
+
+  - id: "auth-service"
+    name: "Serviço de Autenticação"
+    type: "microservice"
+    technology: "nodejs"
+    version: "18.0.0"
+    language: "javascript"
+    host: "auth.internal.exemplo.com"
+    port: 3001
+    environment: "production"
+    security_level: "private"
+    authentication_required: true
+    encryption_enabled: true
+    ssl_tls_enabled: true
+    description: "Serviço responsável por autenticação e autorização"
+    tags: ["auth", "nodejs", "private"]
+
+  - id: "user-service"
+    name: "Serviço de Usuários"
+    type: "microservice"
+    technology: "python"
+    version: "3.11.0"
+    language: "python"
+    host: "users.internal.exemplo.com"
+    port: 3002
+    environment: "production"
+    security_level: "private"
+    authentication_required: true
+    encryption_enabled: true
+    ssl_tls_enabled: true
+    description: "Gerenciamento de usuários e perfis"
+    tags: ["users", "python", "private"]
+
+  - id: "product-service"
+    name: "Serviço de Produtos"
+    type: "microservice"
+    technology: "java"
+    version: "17.0.0"
+    language: "java"
+    host: "products.internal.exemplo.com"
+    port: 3003
+    environment: "production"
+    security_level: "private"
+    authentication_required: true
+    encryption_enabled: true
+    ssl_tls_enabled: true
+    description: "Catálogo de produtos e inventário"
+    tags: ["products", "java", "private"]
+
+  - id: "order-service"
+    name: "Serviço de Pedidos"
+    type: "microservice"
+    technology: "go"
+    version: "1.21.0"
+    language: "go"
+    host: "orders.internal.exemplo.com"
+    port: 3004
+    environment: "production"
+    security_level: "private"
+    authentication_required: true
+    encryption_enabled: true
+    ssl_tls_enabled: true
+    description: "Processamento de pedidos e pagamentos"
+    tags: ["orders", "go", "private"]
+
+  - id: "payment-service"
+    name: "Serviço de Pagamentos"
+    type: "microservice"
+    technology: "dotnet"
+    version: "7.0.0"
+    language: "csharp"
+    host: "payments.internal.exemplo.com"
+    port: 3005
+    environment: "production"
+    security_level: "restricted"
+    authentication_required: true
+    encryption_enabled: true
+    ssl_tls_enabled: true
+    description: "Processamento de pagamentos e integração com gateways"
+    tags: ["payments", "dotnet", "restricted"]
+
+  - id: "main-database"
+    name: "Banco de Dados Principal"
+    type: "database"
+    technology: "postgresql"
+    version: "15.0.0"
+    host: "db.internal.exemplo.com"
+    port: 5432
+    environment: "production"
+    security_level: "restricted"
+    authentication_required: true
+    encryption_enabled: true
+    ssl_tls_enabled: true
+    description: "Banco de dados PostgreSQL principal"
+    tags: ["database", "postgresql", "restricted"]
+
+  - id: "cache-redis"
+    name: "Cache Redis"
+    type: "cache"
+    technology: "redis"
+    version: "7.0.0"
+    host: "cache.internal.exemplo.com"
+    port: 6379
+    environment: "production"
+    security_level: "private"
+    authentication_required: true
+    encryption_enabled: false
+    ssl_tls_enabled: false
+    description: "Cache em memória para sessões e dados temporários"
+    tags: ["cache", "redis", "private"]
+
+  - id: "search-elasticsearch"
+    name: "Motor de Busca"
+    type: "search_engine"
+    technology: "elasticsearch"
+    version: "8.8.0"
+    host: "search.internal.exemplo.com"
+    port: 9200
+    environment: "production"
+    security_level: "private"
+    authentication_required: true
+    encryption_enabled: true
+    ssl_tls_enabled: true
+    description: "Motor de busca para produtos e conteúdo"
+    tags: ["search", "elasticsearch", "private"]
+
+  - id: "message-queue"
+    name: "Fila de Mensagens"
+    type: "message_queue"
+    technology: "rabbitmq"
+    version: "3.12.0"
+    host: "queue.internal.exemplo.com"
+    port: 5672
+    environment: "production"
+    security_level: "private"
+    authentication_required: true
+    encryption_enabled: false
+    ssl_tls_enabled: false
+    description: "Sistema de filas para comunicação assíncrona"
+    tags: ["queue", "rabbitmq", "private"]
+
+  - id: "monitoring-prometheus"
+    name: "Monitoramento Prometheus"
+    type: "monitoring"
+    technology: "prometheus"
+    version: "2.45.0"
+    host: "monitoring.internal.exemplo.com"
+    port: 9090
+    environment: "production"
+    security_level: "private"
+    authentication_required: true
+    encryption_enabled: true
+    ssl_tls_enabled: true
+    description: "Sistema de monitoramento e métricas"
+    tags: ["monitoring", "prometheus", "private"]
+
+  - id: "logging-fluentd"
+    name: "Sistema de Logs"
+    type: "logging"
+    technology: "fluentd"
+    version: "1.16.0"
+    host: "logs.internal.exemplo.com"
+    port: 24224
+    environment: "production"
+    security_level: "private"
+    authentication_required: true
+    encryption_enabled: true
+    ssl_tls_enabled: true
+    description: "Coleta e processamento de logs centralizados"
+    tags: ["logging", "fluentd", "private"]
+
+connections:
+  - id: "frontend-to-gateway"
+    source_id: "frontend-web"
+    target_id: "api-gateway"
+    type: "https"
+    protocol: "https"
+    port: 443
+    encrypted: true
+    authenticated: true
+    description: "Comunicação do frontend com o API Gateway"
+    tags: ["frontend", "gateway"]
+
+  - id: "gateway-to-auth"
+    source_id: "api-gateway"
+    target_id: "auth-service"
+    type: "https"
+    protocol: "https"
+    port: 3001
+    encrypted: true
+    authenticated: true
+    description: "Roteamento de autenticação"
+    tags: ["gateway", "auth"]
+
+  - id: "gateway-to-users"
+    source_id: "api-gateway"
+    target_id: "user-service"
+    type: "https"
+    protocol: "https"
+    port: 3002
+    encrypted: true
+    authenticated: true
+    description: "Roteamento de usuários"
+    tags: ["gateway", "users"]
+
+  - id: "gateway-to-products"
+    source_id: "api-gateway"
+    target_id: "product-service"
+    type: "https"
+    protocol: "https"
+    port: 3003
+    encrypted: true
+    authenticated: true
+    description: "Roteamento de produtos"
+    tags: ["gateway", "products"]
+
+  - id: "gateway-to-orders"
+    source_id: "api-gateway"
+    target_id: "order-service"
+    type: "https"
+    protocol: "https"
+    port: 3004
+    encrypted: true
+    authenticated: true
+    description: "Roteamento de pedidos"
+    tags: ["gateway", "orders"]
+
+  - id: "gateway-to-payments"
+    source_id: "api-gateway"
+    target_id: "payment-service"
+    type: "https"
+    protocol: "https"
+    port: 3005
+    encrypted: true
+    authenticated: true
+    description: "Roteamento de pagamentos"
+    tags: ["gateway", "payments"]
+
+  - id: "users-to-database"
+    source_id: "user-service"
+    target_id: "main-database"
+    type: "database"
+    protocol: "postgresql"
+    port: 5432
+    encrypted: true
+    authenticated: true
+    description: "Acesso ao banco de dados de usuários"
+    tags: ["users", "database"]
+
+  - id: "products-to-database"
+    source_id: "product-service"
+    target_id: "main-database"
+    type: "database"
+    protocol: "postgresql"
+    port: 5432
+    encrypted: true
+    authenticated: true
+    description: "Acesso ao banco de dados de produtos"
+    tags: ["products", "database"]
+
+  - id: "orders-to-database"
+    source_id: "order-service"
+    target_id: "main-database"
+    type: "database"
+    protocol: "postgresql"
+    port: 5432
+    encrypted: true
+    authenticated: true
+    description: "Acesso ao banco de dados de pedidos"
+    tags: ["orders", "database"]
+
+  - id: "payments-to-database"
+    source_id: "payment-service"
+    target_id: "main-database"
+    type: "database"
+    protocol: "postgresql"
+    port: 5432
+    encrypted: true
+    authenticated: true
+    description: "Acesso ao banco de dados de pagamentos"
+    tags: ["payments", "database"]
+
+  - id: "auth-to-cache"
+    source_id: "auth-service"
+    target_id: "cache-redis"
+    type: "tcp"
+    protocol: "redis"
+    port: 6379
+    encrypted: false
+    authenticated: true
+    description: "Cache de sessões de autenticação"
+    tags: ["auth", "cache"]
+
+  - id: "products-to-search"
+    source_id: "product-service"
+    target_id: "search-elasticsearch"
+    type: "http"
+    protocol: "http"
+    port: 9200
+    encrypted: true
+    authenticated: true
+    description: "Indexação de produtos no motor de busca"
+    tags: ["products", "search"]
+
+  - id: "orders-to-queue"
+    source_id: "order-service"
+    target_id: "message-queue"
+    type: "tcp"
+    protocol: "amqp"
+    port: 5672
+    encrypted: false
+    authenticated: true
+    description: "Envio de pedidos para processamento assíncrono"
+    tags: ["orders", "queue"]
+
+  - id: "payments-to-queue"
+    source_id: "payment-service"
+    target_id: "message-queue"
+    type: "tcp"
+    protocol: "amqp"
+    port: 5672
+    encrypted: false
+    authenticated: true
+    description: "Processamento assíncrono de pagamentos"
+    tags: ["payments", "queue"]
+
+  - id: "services-to-monitoring"
+    source_id: "auth-service"
+    target_id: "monitoring-prometheus"
+    type: "http"
+    protocol: "http"
+    port: 9090
+    encrypted: true
+    authenticated: true
+    description: "Métricas de autenticação"
+    tags: ["auth", "monitoring"]
+
+  - id: "services-to-logging"
+    source_id: "auth-service"
+    target_id: "logging-fluentd"
+    type: "tcp"
+    protocol: "tcp"
+    port: 24224
+    encrypted: true
+    authenticated: true
+    description: "Logs de autenticação"
+    tags: ["auth", "logging"]
+
+tags: ["ecommerce", "microservices", "production", "security"]
+config:
+  security:
+    enable_ssl: true
+    require_auth: true
+    encryption_level: "high"
+  monitoring:
+    enable_metrics: true
+    enable_logs: true
+    alerting: true
+  deployment:
+    environment: "production"
+    region: "us-east-1"
+    auto_scaling: true

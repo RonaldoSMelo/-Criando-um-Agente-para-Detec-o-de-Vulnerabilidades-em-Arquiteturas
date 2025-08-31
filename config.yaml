@@ -1,0 +1,245 @@
+# Configuração do Agente de Segurança
+# ===================================
+
+# Configurações gerais
+general:
+  name: "Security Agent"
+  version: "1.0.0"
+  environment: "production"
+  log_level: "INFO"
+  max_workers: 4
+
+# Configurações de análise
+analysis:
+  enable_ai_analysis: true
+  enable_static_analysis: true
+  enable_dynamic_analysis: false
+  max_analysis_time: 300  # segundos
+  parallel_analysis: true
+
+# Configurações dos detectores
+detectors:
+  network:
+    enabled: true
+    check_external_exposure: true
+    check_unencrypted_connections: true
+    check_default_ports: true
+    check_missing_firewall: true
+    check_connection_flood: true
+    max_connections_per_component: 5
+  
+  authentication:
+    enabled: true
+    check_weak_passwords: true
+    check_mfa_implementation: true
+    check_session_management: true
+    check_password_policy: true
+  
+  authorization:
+    enabled: true
+    check_role_based_access: true
+    check_privilege_escalation: true
+    check_least_privilege: true
+  
+  data:
+    enabled: true
+    check_data_encryption: true
+    check_pii_handling: true
+    check_data_retention: true
+  
+  configuration:
+    enabled: true
+    check_default_configs: true
+    check_security_headers: true
+    check_ssl_config: true
+  
+  dependency:
+    enabled: true
+    check_cve_database: true
+    check_outdated_packages: true
+    check_license_compliance: true
+  
+  code:
+    enabled: true
+    check_security_patterns: true
+    check_input_validation: true
+    check_sql_injection: true
+  
+  infrastructure:
+    enabled: true
+    check_cloud_security: true
+    check_container_security: true
+    check_kubernetes_security: true
+
+# Configurações de relatórios
+reports:
+  default_format: "html"
+  enable_templates: true
+  include_recommendations: true
+  include_remediation_steps: true
+  include_risk_scores: true
+  custom_css: false
+  
+  html:
+    template_path: "templates/report.html"
+    include_charts: true
+    include_tables: true
+  
+  json:
+    pretty_print: true
+    include_metadata: true
+  
+  text:
+    include_headers: true
+    max_line_length: 80
+
+# Configurações de IA
+ai:
+  model_provider: "local"  # local, openai, azure, etc.
+  model_name: "gpt-3.5-turbo"
+  max_tokens: 2000
+  temperature: 0.1
+  enable_context_analysis: true
+  enable_vulnerability_classification: true
+  
+  # Configurações para modelos locais
+  local:
+    model_path: "./models/"
+    device: "cpu"  # cpu, cuda, mps
+    max_memory: "4GB"
+
+# Configurações de API
+api:
+  host: "localhost"
+  port: 8000
+  enable_cors: true
+  enable_rate_limiting: true
+  max_requests_per_minute: 100
+  enable_authentication: false
+  enable_ssl: false
+  
+  # Configurações de segurança da API
+  security:
+    enable_api_key: false
+    enable_jwt: false
+    enable_oauth: false
+
+# Configurações de CLI
+cli:
+  enable_colors: true
+  enable_progress_bars: true
+  enable_verbose_output: false
+  default_output_format: "html"
+  
+  # Configurações de saída
+  output:
+    show_summary: true
+    show_vulnerabilities: true
+    show_recommendations: true
+    group_by_level: true
+    sort_by_risk: true
+
+# Configurações de logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file_enabled: true
+  file_path: "./logs/security_agent.log"
+  file_max_size: "10MB"
+  file_backup_count: 5
+  console_enabled: true
+  
+  # Configurações específicas por módulo
+  modules:
+    core: "INFO"
+    detectors: "INFO"
+    api: "INFO"
+    cli: "INFO"
+
+# Configurações de cache
+cache:
+  enabled: true
+  backend: "memory"  # memory, redis, file
+  ttl: 3600  # segundos
+  max_size: 1000
+  
+  # Configurações para Redis
+  redis:
+    host: "localhost"
+    port: 6379
+    password: null
+    database: 0
+
+# Configurações de monitoramento
+monitoring:
+  enable_metrics: true
+  enable_health_checks: true
+  enable_performance_monitoring: true
+  
+  # Métricas
+  metrics:
+    collect_detection_times: true
+    collect_vulnerability_counts: true
+    collect_error_rates: true
+  
+  # Health checks
+  health:
+    check_detector_status: true
+    check_model_availability: true
+    check_external_services: true
+
+# Configurações de notificações
+notifications:
+  enabled: false
+  providers: []  # email, slack, teams, webhook
+  
+  email:
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    username: ""
+    password: ""
+    from_address: ""
+    to_addresses: []
+  
+  slack:
+    webhook_url: ""
+    channel: "#security"
+  
+  webhook:
+    url: ""
+    method: "POST"
+    headers: {}
+
+# Configurações de integração
+integrations:
+  # Integração com sistemas de tickets
+  ticketing:
+    enabled: false
+    provider: "jira"  # jira, github, gitlab, etc.
+    api_url: ""
+    api_token: ""
+    project_key: ""
+  
+  # Integração com ferramentas de segurança
+  security_tools:
+    enabled: false
+    tools: []  # sonarqube, snyk, etc.
+  
+  # Integração com sistemas de CI/CD
+  cicd:
+    enabled: false
+    provider: "github"  # github, gitlab, jenkins, etc.
+    webhook_url: ""
+    secret: ""
+
+# Configurações de desenvolvimento
+development:
+  debug_mode: false
+  enable_profiling: false
+  enable_testing: false
+  
+  # Configurações de teste
+  testing:
+    mock_external_services: true
+    use_test_data: true
+    enable_integration_tests: false
